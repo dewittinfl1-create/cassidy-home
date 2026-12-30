@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dewitt.cassidyhome"
+    android:versionCode="3"
+    android:versionName="1.1">
+
+    <uses-sdk
+        android:minSdkVersion="31"
+        android:targetSdkVersion="35" />
+
+    <!-- NO permissions at all. The <queries> entries below only make
+         the seven fleet packages visible to PackageManager
+         (Android 11+ package visibility) so Home can show installed
+         versions and launch them. Queries are not permissions; no
+         QUERY_ALL_PACKAGES. No INTERNET: Home is local-only. -->
+    <queries>
+        <package android:name="com.dewitt.signalcheck" />
+        <package android:name="com.dewitt.cassidyspeed" />
+        <package android:name="com.dewitt.cassidylock" />
+        <package android:name="com.dewitt.cassidylock.public" />
+        <package android:name="com.dewitt.cassidyvancheck" />
+        <package android:name="com.dewitt.cassidyphotosorter" />
+        <package android:name="com.dewitt.cassidycallguard" />
+        <package android:name="com.dewitt.cassidybusiness" />
+        <package android:name="com.dewitt.cassidycleaner" />
+        <package android:name="com.dewitt.cassidypdfstudio" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
